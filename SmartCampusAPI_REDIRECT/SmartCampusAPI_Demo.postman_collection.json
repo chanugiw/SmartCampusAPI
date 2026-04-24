@@ -1,0 +1,205 @@
+{
+  "info": {
+    "name": "SmartCampusAPI Full Test",
+    "_postman_id": "c9f9b1b1-2345-6789-aaaa-bcdef234567",
+    "description": "Full testing collection for Smart Campus API (CW Demo)",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+
+    {
+      "name": "GET API Root",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/smart-campus-api/api/v1"
+      }
+    },
+
+    {
+      "name": "GET Rooms",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/smart-campus-api/api/v1/rooms"
+      }
+    },
+
+    {
+      "name": "POST Room",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"name\": \"Engineering Lab B\",\n  \"capacity\": 50\n}"
+        },
+        "url": "http://localhost:8080/smart-campus-api/api/v1/rooms"
+      }
+    },
+
+    {
+      "name": "GET Room by ID (seeded)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/smart-campus-api/api/v1/rooms/LIB-301"
+      }
+    },
+
+    {
+      "name": "GET Room by ID (404)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/smart-campus-api/api/v1/rooms/INVALID-999"
+      }
+    },
+
+    {
+      "name": "DELETE Room With Sensors (409)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8080/smart-campus-api/api/v1/rooms/LIB-301"
+      }
+    },
+
+    {
+      "name": "DELETE Room Idempotent (204)",
+      "request": {
+        "method": "DELETE",
+        "url": "http://localhost:8080/smart-campus-api/api/v1/rooms/NONEXISTENT-ROOM"
+      }
+    },
+
+    {
+      "name": "GET Sensors",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/smart-campus-api/api/v1/sensors"
+      }
+    },
+
+    {
+      "name": "GET Sensors Filter CO2",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/smart-campus-api/api/v1/sensors?type=CO2"
+      }
+    },
+
+    {
+      "name": "GET Sensors Filter Temperature",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/smart-campus-api/api/v1/sensors?type=Temperature"
+      }
+    },
+
+    {
+      "name": "GET Sensor by ID (seeded)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/smart-campus-api/api/v1/sensors/TEMP-001"
+      }
+    },
+
+    {
+      "name": "POST Sensor Valid",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"Temperature\",\n  \"status\": \"ACTIVE\",\n  \"currentValue\": 25.5,\n  \"roomId\": \"LAB-101\"\n}"
+        },
+        "url": "http://localhost:8080/smart-campus-api/api/v1/sensors"
+      }
+    },
+
+    {
+      "name": "POST Sensor Invalid roomId (422)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"type\": \"Temperature\",\n  \"status\": \"ACTIVE\",\n  \"currentValue\": 22.0,\n  \"roomId\": \"INVALID-ROOM\"\n}"
+        },
+        "url": "http://localhost:8080/smart-campus-api/api/v1/sensors"
+      }
+    },
+
+    {
+      "name": "POST Wrong Content-Type (415)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "text/plain" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "hello"
+        },
+        "url": "http://localhost:8080/smart-campus-api/api/v1/sensors"
+      }
+    },
+
+    {
+      "name": "GET Sensor Readings (TEMP-001)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/smart-campus-api/api/v1/sensors/TEMP-001/readings"
+      }
+    },
+
+    {
+      "name": "POST Reading (TEMP-001 ACTIVE)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"value\": 24.8\n}"
+        },
+        "url": "http://localhost:8080/smart-campus-api/api/v1/sensors/TEMP-001/readings"
+      }
+    },
+
+    {
+      "name": "GET Verify currentValue Updated",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/smart-campus-api/api/v1/sensors/TEMP-001"
+      }
+    },
+
+    {
+      "name": "POST Reading Maintenance Sensor (403)",
+      "request": {
+        "method": "POST",
+        "header": [
+          { "key": "Content-Type", "value": "application/json" }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"value\": 1.0\n}"
+        },
+        "url": "http://localhost:8080/smart-campus-api/api/v1/sensors/OCC-001/readings"
+      }
+    },
+
+    {
+      "name": "GET Invalid Endpoint (404)",
+      "request": {
+        "method": "GET",
+        "url": "http://localhost:8080/smart-campus-api/api/v1/abc"
+      }
+    }
+
+  ]
+}
